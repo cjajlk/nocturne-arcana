@@ -1,0 +1,415 @@
+/* V1.2 — rendu seulement. Aucun média supplémentaire. */
+.arena {
+  --dawn: #ffc479;
+  --moonlight: #b6ecfc;
+  --shade: #d29dff;
+  contain: paint;
+}
+.arena > :is(.scene-bg,.scene-fog,.scene-light,.scene-dust,.scene-near) {
+  pointer-events: none;
+}
+.arena .scene-bg {
+  transform: scale(1.025);
+  animation: arcana-far 26s ease-in-out infinite alternate;
+}
+.arena .scene-fog {
+  inset: -2%;
+  mix-blend-mode: normal;
+  background:
+    radial-gradient(ellipse at 68% 69%,#d1c5ff2c,transparent 58%),
+    radial-gradient(ellipse at 15% 65%,#84bdff30,transparent 49%);
+  opacity: .48;
+  animation: arcana-mist 17s ease-in-out infinite alternate;
+}
+.arena .scene-light {
+  background:
+    radial-gradient(ellipse at 25% 80%,#ffc58661 0, #e9974f2c 15%,transparent 42%),
+    radial-gradient(ellipse at 72% 54%,#b1d6ff3b 0, #a590ef2b 24%,transparent 60%),
+    linear-gradient(180deg,#0709164f 0,transparent 25%,transparent 71%,#080b1877);
+  opacity: .72;
+  animation: arcana-light 7s ease-in-out infinite alternate;
+}
+.arena .scene-dust {
+  opacity: .4;
+  will-change: auto;
+  animation: arcana-dust 24s ease-in-out infinite alternate;
+}
+.scene-near {
+  position: absolute;
+  inset: -2% -2% -4%;
+  background:
+    radial-gradient(ellipse at 2% 91%,#070a19a6,transparent 28%),
+    radial-gradient(ellipse at 102% 87%,#0a0c1ba3,transparent 27%),
+    linear-gradient(180deg,transparent 83%,#0b0c1c62);
+  opacity: .63;
+  animation: arcana-near 18s ease-in-out infinite alternate;
+}
+.arena .actor::after,.arena .enemy::after {
+  bottom: 17px;
+  height: 6%;
+  background: radial-gradient(ellipse,#060816d9 0,#090a1b4f 49%,transparent 72%);
+}
+.actor.cast img {
+  animation: arcana-cast .44s cubic-bezier(.21,.76,.35,1) both;
+}
+.enemy.impact img {
+  animation: arcana-recoil .4s ease-out both;
+}
+.actor.impact img {
+  animation: arcana-hurt .42s ease-out both;
+}
+.actor.guard::before,.enemy.curse::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  left: 7%;
+  right: 7%;
+  bottom: 17%;
+  height: 61%;
+  animation: arcana-aura .67s ease-out both;
+}
+.actor.guard::before {
+  border: 1.5px solid var(--moonlight);
+  background: radial-gradient(ellipse at 52% 64%,#44b8ec0c 41%,#91dcff5c 76%,transparent 80%);
+  box-shadow: inset 0 0 18px #7ed7ee55,0 0 21px #8be4f144;
+}
+.enemy.curse::before {
+  border: 1.5px solid var(--shade);
+  bottom: 11%;
+  left: 8%;
+  right: 8%;
+  height: 27%;
+  background: radial-gradient(ellipse,#a744e44a,transparent 69%);
+  box-shadow: inset 0 0 16px #ab75e885,0 0 12px #a676e566;
+  animation-name: arcana-curse;
+}
+.arena.phase-change .scene-light {
+  background:
+    radial-gradient(ellipse at 69% 58%,#ead3ff88,#aa6cf471 32%,transparent 64%),
+    linear-gradient(180deg,#190f33a6,transparent 48%,#110f20a5);
+  animation: arcana-phase .95s ease-out both;
+}
+.fx .fx-ray,.fx .fx-strike {
+  position: absolute;
+  height: clamp(4px,1.3vw,8px);
+  width: 58%;
+  left: 23%;
+  top: 62%;
+  border-radius: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg,transparent,#f3aa58 23%,#fff5d5 67%,transparent);
+  box-shadow: 0 0 21px 4px #fbb66b8c;
+  animation: arcana-ray .43s cubic-bezier(.22,.6,.35,1) both;
+}
+.fx .fx-strike {
+  left: 22%;
+  top: 60%;
+  transform-origin: right center;
+  background: linear-gradient(90deg,transparent,#ffe5ef 32%,#df7f9a 67%,transparent);
+  box-shadow: 0 0 15px 3px #d9487290;
+}
+.fx .fx-violet {
+  background:
+    radial-gradient(ellipse at 67% 73%,#d0a6ff80,transparent 47%),
+    radial-gradient(ellipse at 34% 50%,#9f68e89c,transparent 52%);
+  animation: arcana-curse .72s ease-out both;
+}
+.fx .fx-shield {
+  opacity: .76;
+  animation: arcana-aura .53s ease-out both;
+}
+.fx .fx-flash {
+  background: radial-gradient(ellipse at 51% 28%,#fff1c98a,#dfaf674f 26%,transparent 64%);
+  animation: arcana-phase .62s ease-out both;
+}
+.fx .fx-phase {
+  position: absolute;
+  inset: 3% 3% 5%;
+  background: radial-gradient(ellipse at 68% 63%,#e0c3ff80,transparent 62%);
+  animation: arcana-phase .92s cubic-bezier(.23,.72,.47,1) both;
+}
+.fast .actor.cast img,.fast .actor.impact img,.fast .enemy.impact img,
+.fast .actor.guard::before,.fast .enemy.curse::before,.fast .arena.phase-change .scene-light {
+  animation-duration: .25s;
+}
+@keyframes arcana-far { to { transform: translate(-.55%,-.5%) scale(1.042); } }
+@keyframes arcana-mist { to { transform: translate(1.25%,1%); opacity: .69; } }
+@keyframes arcana-light { 44% { opacity: .54; } to { opacity: .93; } }
+@keyframes arcana-near { to { transform: translate(1.5%,.5%) scale(1.02); opacity: .83; } }
+@keyframes arcana-dust { to { transform: translate(2%,-.55rem); opacity: .62; } }
+@keyframes arcana-cast {
+  0%,100% { transform: none; }
+  21% { transform: translateX(-3%) rotate(-1deg); }
+  48% { transform: translateX(8%) rotate(2deg) scale(1.035); }
+}
+@keyframes arcana-recoil {
+  0%,100% { transform: none; }
+  28% { transform: translateX(6%) rotate(2deg); }
+  63% { transform: translateX(-1%); }
+}
+@keyframes arcana-hurt {
+  0%,100% { transform: none; }
+  26% { transform: translateX(-6%) rotate(-2deg); }
+  59% { transform: translateX(1%); }
+}
+@keyframes arcana-ray {
+  0% { transform: scaleX(.04) scaleY(.65); opacity: 0; }
+  32% { transform: scaleX(.82) scaleY(1.2); opacity: .94; }
+  68% { transform: scaleX(1) scaleY(.78); opacity: .73; }
+  100% { transform: scaleX(1.05) scaleY(.15); opacity: 0; }
+}
+@keyframes arcana-aura {
+  0% { opacity: 0; transform: scale(.87); }
+  34% { opacity: .89; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(1.11); }
+}
+@keyframes arcana-curse {
+  0% { opacity: 0; transform: scale(.85); }
+  29% { opacity: .88; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(-12%) scale(1.12); }
+}
+@keyframes arcana-phase {
+  0% { opacity: 0; }
+  28% { opacity: .91; }
+  100% { opacity: 0; }
+}
+.ending {
+  --ending-ink: #e9d39b;
+  --ending-glow: #c898446c;
+  --ending-wash: #5a392b9e;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: .55rem;
+  padding: clamp(19px,6vw,46px) clamp(10px,4vw,36px);
+  min-height: clamp(170px,33dvh,335px);
+  border: 1px solid var(--ending-glow);
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 24%,var(--ending-wash),transparent 65%),#0e1222;
+  box-shadow: 0 10px 24px #0005,inset 0 0 34px #060813aa;
+}
+.ending.won { --ending-ink: #ffe2a0; --ending-glow: #e4b85c85; --ending-wash: #79472b9a; }
+.ending.lost { --ending-ink: #e1ccff; --ending-glow: #b195d985; --ending-wash: #423867ca; }
+.ending::after {
+  content: '';
+  z-index: -1;
+  pointer-events: none;
+  position: absolute;
+  inset: 12px;
+  border-radius: 9px;
+  border: 1px solid var(--ending-glow);
+  opacity: .47;
+}
+.ending-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(38px,11vw,68px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--ending-glow);
+  background: radial-gradient(circle,var(--ending-glow),transparent 72%);
+  color: var(--ending-ink);
+  font-size: clamp(23px,6vw,39px);
+  box-shadow: 0 0 25px var(--ending-glow);
+  animation: arcana-arrive .67s ease-out both;
+}
+.ending-label {
+  color: var(--ending-ink);
+  font: 800 clamp(10px,2.7vw,13px) var(--sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.ending-title {
+  color: #fff3e0;
+  font: 600 clamp(28px,7vw,65px)/1.07 var(--serif);
+  text-shadow: 0 3px 12px #000;
+  text-wrap: balance;
+  animation: arcana-arrive .5s ease-out both;
+}
+@keyframes arcana-arrive { from { opacity: 0; transform: translateY(7px); } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .ending { min-height: 160px; }
+  .ending-mark { width: 39px; }
+}
+@media (max-width: 650px) {
+  .arena .scene-dust { opacity: .38; }
+  .scene-near { animation: none; }
+}
+.reduced .arena > :is(.scene-bg,.scene-fog,.scene-light,.scene-dust,.scene-near),
+.reduced .arena :is(.actor,.enemy) img,.reduced .ending :is(.ending-mark,.ending-title) { animation: none !important; }
+.reduced .fx > :is(.fx-ray,.fx-strike,.fx-shield,.fx-violet,.fx-flash,.fx-phase),
+.reduced .actor.guard::before,.reduced .enemy.curse::before { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .arena > :is(.scene-bg,.scene-fog,.scene-light,.scene-dust,.scene-near),
+  .arena :is(.actor,.enemy) img,.ending :is(.ending-mark,.ending-title) { animation: none !important; }
+  .fx > :is(.fx-ray,.fx-strike,.fx-shield,.fx-violet,.fx-flash,.fx-phase),
+  .actor.guard::before,.enemy.curse::before { display: none; }
+}
+
+/* Couleurs du cycle et repères d'impact liés à l'action. */
+.arena.is-moonlight .scene-fog {
+  background:
+    radial-gradient(ellipse at 68% 69%,#e0dcff46,transparent 58%),
+    radial-gradient(ellipse at 19% 73%,#b1e3ff35,transparent 51%);
+}
+.arena.is-decline .scene-fog {
+  background: radial-gradient(ellipse at 65% 58%,#b165a954,transparent 65%);
+}
+.arena.is-moonlight .scene-near { box-shadow: inset 0 0 26px #abdcff18; }
+.arena.is-decline .scene-near { box-shadow: inset 0 0 32px #9f447538; }
+.enemy.attacking:not(.impact) img {
+  animation: arcana-enemy-cast .44s cubic-bezier(.21,.76,.35,1) both;
+}
+.enemy.afflicted::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  bottom: 11%;
+  left: 8%;
+  right: 8%;
+  height: 27%;
+  border: 1px solid var(--shade);
+  background: radial-gradient(ellipse,#a744e449,transparent 69%);
+  box-shadow: 0 0 13px #a676e566;
+  animation: arcana-curse .72s ease-out both;
+}
+.enemy.phase-shift::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 49%;
+  inset: 9% 0 13%;
+  border: 2px solid #efccffba;
+  background: radial-gradient(ellipse,transparent 46%,#d89cff6f 78%,transparent);
+  box-shadow: inset 0 0 17px #e2b3ff66,0 0 25px #c87dff75;
+  animation: arcana-aura .9s ease-out both;
+}
+.fx :is(.fx-orb,.fx-burst,.fx-ward,.fx-hex) {
+  position: absolute;
+  left: var(--fx-x,67%);
+  top: var(--fx-y,59%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.fx .fx-orb {
+  inset: 0;
+  animation: arcana-orb var(--fx-d,.44s) ease-out both;
+}
+.fx .fx-orb::before {
+  content: '';
+  position: absolute;
+  left: var(--fx-x,67%);
+  top: var(--fx-y,59%);
+  width: clamp(16px,5.5vw,41px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(circle at 54% 50%,#fff8df 0 13%,#ffc871 29%,#e486559e 47%,transparent 73%);
+  box-shadow: 0 0 14px #fbb66b79;
+}
+.fx .fx-orb.enemy-orb::before {
+  background: radial-gradient(circle at 54% 50%,#ffedf8 0 13%,#f193bf 29%,#c64a919e 47%,transparent 73%);
+  box-shadow: 0 0 14px #eb90bc78;
+}
+.fx .fx-burst {
+  width: clamp(36px,14vw,105px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle,#fffbe9e8 0,#e9a1558a 17%,transparent 64%),
+    repeating-conic-gradient(from 13deg,#fbd79d69 0deg 7deg,transparent 7deg 36deg);
+  -webkit-mask-image: radial-gradient(circle,#000 20%,#0007 51%,transparent 71%);
+  mask-image: radial-gradient(circle,#000 20%,#0007 51%,transparent 71%);
+  animation: arcana-burst var(--fx-d,.58s) ease-out both;
+}
+.fx .fx-ward {
+  left: var(--fx-x,26%);
+  top: var(--fx-y,59%);
+  width: clamp(50px,21vw,155px);
+  aspect-ratio: .75;
+  border: 2px solid #c1edffbd;
+  background: radial-gradient(ellipse,#96eeff14 17%,#81cbef40 56%,transparent 80%);
+  box-shadow: 0 0 13px #90deff64,inset 0 0 19px #8ee4f675;
+  animation: arcana-burst var(--fx-d,.6s) ease-out both;
+}
+.fx .fx-hex {
+  width: clamp(40px,17vw,120px);
+  aspect-ratio: 1;
+  border: 1px solid #dcb0ff9a;
+  background:
+    radial-gradient(circle at 37% 56%,#f0c2ffb3 0 4%,transparent 8%),
+    radial-gradient(circle at 61% 36%,#efc2ffba 0 3%,transparent 6%),
+    radial-gradient(circle at 61% 79%,#c176f7af 0 3%,transparent 6%),
+    radial-gradient(ellipse,#a450e145,transparent 73%);
+  animation: arcana-burst var(--fx-d,.68s) ease-out both;
+}
+.fx .fx-phase {
+  background: radial-gradient(ellipse at var(--fx-x,68%) var(--fx-y,63%),#e0c3ff80,transparent 62%);
+  animation-duration: var(--fx-d,.92s);
+}
+.fast .enemy.attacking img,.fast .enemy.afflicted::before,.fast .enemy.phase-shift::before { animation-duration: .25s; }
+@keyframes arcana-enemy-cast {
+  0%,100% { transform: none; }
+  21% { transform: translateX(4%) rotate(2deg); }
+  48% { transform: translateX(-8%) rotate(-2deg) scale(1.035); }
+}
+@keyframes arcana-orb {
+  0% { opacity: 0; transform: translate(calc(var(--fx-start-x,26%) - var(--fx-x,67%)),calc(var(--fx-start-y,68%) - var(--fx-y,59%))); }
+  21% { opacity: .94; }
+  69% { opacity: .94; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes arcana-burst {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.46); }
+  26% { opacity: .87; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.23); }
+}
+.ending-art,.ending-ring { position: absolute; pointer-events: none; }
+.ending-art {
+  z-index: -3;
+  inset: 0;
+  background-image: var(--ending-art,none);
+  background-size: cover;
+  background-position: center 27%;
+  opacity: .66;
+}
+.ending::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(180deg,#0d112435, #0d1024c4 48%,#080b17, #080b17);
+}
+.ending-ring {
+  z-index: -1;
+  top: 3%;
+  left: 50%;
+  width: min(60%,175px);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  border: 1px solid var(--ending-glow);
+  box-shadow: 0 0 24px var(--ending-glow),inset 0 0 23px var(--ending-glow);
+  opacity: .45;
+  transform: translateX(-50%);
+}
+.ending.lost .ending-art { opacity: .42; }
+.reduced .fx > :is(.fx-orb,.fx-burst,.fx-ward,.fx-hex),
+.reduced .enemy.afflicted::before,.reduced .enemy.phase-shift::before { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fx > :is(.fx-orb,.fx-burst,.fx-ward,.fx-hex),
+  .enemy.afflicted::before,.enemy.phase-shift::before { display: none; }
+}
+.reduced .fx .fx-labeled { animation-name: arcana-number-reduced; }
+@media (prefers-reduced-motion: reduce) {
+  .fx .fx-labeled { animation-name: arcana-number-reduced; }
+}
+@keyframes arcana-number-reduced { 0%,75% { opacity: 1; } 100% { opacity: 0; } }

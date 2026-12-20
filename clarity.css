@@ -1,0 +1,31 @@
+/* V1.2 · game UI clarity; art remains in its own layer. */
+:root{--signal-safe:#a6e2d7;--signal-risk:#ffb1ad;--signal-hex:#ebc6ff}
+.combat-hud{grid-template-columns:auto auto minmax(0,1fr) auto}
+.lunar .moon{grid-template-rows:auto auto auto;gap:1px;align-content:center;line-height:1.04}
+.lunar .moon b{font-size:clamp(8px,2.1vw,12px);font-weight:770;white-space:nowrap;letter-spacing:-.02em;color:#d6ddeb}
+.lunar .moon.on b{color:#ffe7ae}
+.lunar .moon small{font-size:clamp(8px,2vw,11px);line-height:1.04;color:inherit}
+.lunar .moon.on:last-child{border-color:#e09b86;background:#482a38;color:#ffd2c9}.lunar .moon.on:last-child b{color:#ffb5a6}
+.combat-cardzone{gap:4px}.intent-line{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:22px;border-bottom:1px solid #534a46}
+.intent-line button{font-size:.77rem;min-height:44px;padding:4px 11px;min-width:50px}
+.forecast{color:#e5e6f4;font-size:clamp(10px,2.7vw,13px);line-height:1.12;padding:3px 4px;overflow-wrap:normal}
+.forecast b{color:#f9ddad;white-space:nowrap}.forecast b.risk{color:var(--signal-risk)}.forecast b.safe{color:var(--signal-safe)}
+.action-report{display:grid;grid-template-columns:minmax(76px,.52fr) minmax(0,1fr);align-items:center;gap:5px;border:1px solid #554b45;border-radius:6px;padding:2px 4px;color:#fae3bb;background:#121b2c;min-height:29px;font-size:clamp(9px,2.55vw,13px)}
+.action-report strong{font-family:var(--serif);font-weight:750;line-height:1.05;overflow-wrap:anywhere;padding-inline:3px}
+.report-bits{display:flex;gap:4px;overflow:auto;scrollbar-width:thin;padding-block:2px;white-space:nowrap;color:#e3e5e9;scroll-padding-inline:1px;overscroll-behavior-x:contain}
+.report-bit{font-weight:650;padding:2px 4px;border:1px solid #777079;border-radius:4px;min-width:max-content;line-height:1.06}
+.report-bit.damage,.report-bit.cost{color:#ffcfbf;border-color:#95645d;background:#46252c}.report-bit.shield,.report-bit.ether{color:#d5faff;border-color:#4b818d;background:#143940}.report-bit.hex{color:#ead3ff;border-color:#81639b;background:#332046}
+.report-glow{border-color:#aa824c}.action-report.expanded{grid-template-columns:1fr;padding:9px 10px;font-size:.94rem}.expanded .report-bits{flex-wrap:wrap;white-space:normal}.expanded .report-bit{min-width:0}
+.aim-preview{display:block;color:#dbffff;background:#143c4b;border:1px solid #74bfc6;border-radius:4px;padding:3px 2px;margin-bottom:3px;font-size:clamp(10px,2.7vw,14px);line-height:1.1}.enemy.aim .actor-label{z-index:3}
+.combat-choice button{min-height:44px;min-width:46px}.combat-choice{min-height:20px}.combat-choice:has(.row){min-height:44px}
+.hand .card-ft{font-size:clamp(8.5px,2.4vw,14px);letter-spacing:-.015em}.card-cost{font-variant-numeric:tabular-nums}
+.fx-labeled{left:var(--fx-x)!important;top:var(--fx-y)!important;transform:translateX(-50%);animation-duration:var(--fx-d,.77s);font-size:clamp(12px,4vw,23px);line-height:1.25;padding:3px 7px;background:#0e1028ee;border:1px solid #bca077}
+.fx-labeled.cost{color:#ffc7ab;border-color:#ac6151;background:#51293af5}.fx-labeled.player{color:#ffb7af}.fx-labeled.corrosion{color:var(--signal-hex)}
+@media(max-width:360px){.combat-hud{gap:2px}.lunar .moon b{font-size:7.7px}.intent-line button{padding-inline:7px}.combat-choice button{padding-inline:7px}.action-report{font-size:9.5px}}
+@media(orientation:landscape) and (max-height:520px){.battle{grid-template-rows:auto minmax(90px,1fr) auto}.intent-line button{min-height:31px}.combat-choice:has(.row){min-height:34px}.combat-choice button{min-height:32px}.action-report{min-height:22px;padding-block:1px}.report-bits{padding-block:0}.combat-cardzone{gap:2px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:620px){
+ .combat-cardzone{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);column-gap:7px;align-items:center}
+ .combat-cardzone:not(:has(.action-report)) .intent-line,.combat-choice,.hand,.battle-actions{grid-column:1/-1}
+ .combat-cardzone .action-report{min-height:32px}
+ .intent-line button,.combat-choice button{min-height:44px}
+}

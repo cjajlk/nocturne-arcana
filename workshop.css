@@ -1,0 +1,35 @@
+/* V1.3 – Atelier et Panthéon dans l'identité astrale de Nocturne Arcana. */
+.menu-second.v13{grid-template-columns:repeat(3,minmax(0,1fr)) 45px}
+.menu-second.v13 .main-atelier,.menu-second.v13 .main-pantheon{border-color:#b08f5f;background:linear-gradient(180deg,#30233bdf,#101829ef)}
+.workshop,.pantheon{isolation:isolate;position:relative}
+.workshop::before,.pantheon::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 70% 8%,#33275260,transparent 58%),radial-gradient(ellipse at 10% 70%,#1a394f5a,transparent 65%)}
+.guardian-banner{position:relative;display:grid;grid-template-columns:minmax(90px,31%) minmax(0,1fr);align-items:end;isolation:isolate;overflow:hidden;border:1px solid #af8d62;border-radius:12px;background:linear-gradient(112deg,#0b142610,#0b1426dc 68%),url('art/sanctuary-wide.webp') center 53%/cover}
+.guardian-banner>img{max-width:100%;height:auto;max-height:250px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 9px 10px #000b);align-self:end}
+.guardian-banner>div{padding:clamp(12px,4vw,27px) 12px clamp(12px,4vw,27px) 0}
+.guardian-banner h2,.pantheon-banner h2{color:#ffe0a2;text-shadow:0 2px 6px #000;font-size:clamp(23px,6.1vw,43px)}
+.guardian-banner p,.pantheon-banner p{font-size:.91rem;line-height:1.28;margin:7px 0 11px;color:#e3dddf;text-shadow:0 1px 5px #000}
+.guardian-banner button{font-size:.95rem;min-height:44px}
+.guardian-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.guardian-list button{display:grid;align-content:center;justify-items:center;gap:4px;padding:5px 3px;white-space:normal;overflow-wrap:anywhere;line-height:1.12;min-height:65px;font-size:clamp(11px,3vw,15px)}
+.guardian-list button.active{border-color:#e4ba7d;background:linear-gradient(#52412b,#242535)}
+.guardian-list button small{color:#bfc3d6;font-weight:650;font-size:.73em}
+.workshop-subhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px;margin-bottom:9px}
+.workshop-subhead .eyebrow{margin:0 0 5px}.workshop .stack>button small{color:inherit;opacity:.85}
+.mini-deck{grid-template-columns:repeat(auto-fit,minmax(87px,1fr));gap:8px}.mini-deck .card{min-height:122px;width:100%;height:100%}.deck-slot{position:relative}.deck-slot>strong{display:block;position:absolute;z-index:2;right:4px;bottom:25px;padding:2px 5px;color:#ffe1a3;background:#11182a;border:1px solid #d5ab73;border-radius:4px;font-size:.85rem;pointer-events:none}
+.gallery-locked>.card-img{filter:saturate(.38) brightness(.66)}.gallery-locked .card-ft{color:#e0c3f8}.gallery-locked .card-hd{background:#494052;color:#f8eadd}
+.pantheon-banner{position:relative;overflow:hidden;isolation:isolate;padding:clamp(18px,5vw,36px);border:1px solid #a68a62;border-radius:12px;background:linear-gradient(110deg,#090e1ddb,#1c16396e),url('art/eclipse-wide.webp') center 37%/cover}
+.pantheon-banner::after{content:'';position:absolute;left:71%;top:-85%;width:min(66%,550px);aspect-ratio:1;border:1px solid #e4c78575;border-radius:100%;box-shadow:0 0 35px #d4ae6a55;pointer-events:none;z-index:-1}
+.pantheon-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.honor{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;padding:12px;border:1px solid #625874;border-radius:9px;background:linear-gradient(140deg,#292139,#10182a)}
+.honor-icon{display:grid;place-items:center;width:45px;height:45px;border:1px solid #9684b8;border-radius:50%;font:24px/1 Georgia,serif;color:#ddc5fd;background:radial-gradient(#493f6d,#161a2c);box-shadow:inset 0 0 13px #ba85f435}
+.honor.honor-ready{border-color:#d6b477;background:linear-gradient(135deg,#4a3429,#182032)}.honor.honor-ready .honor-icon,.honor.honor-owned .honor-icon{border-color:#c5a873;color:#ffe3a3;background:radial-gradient(#55432b,#19202e);box-shadow:0 0 14px #f4cb6835}
+.honor.honor-owned{border-color:#aa9a73}.honor h3{color:#fce5b5;font-size:1.12rem}.honor p{margin:5px 0 7px;font-size:.84rem;line-height:1.27}.honor small{display:block;line-height:1.25;color:#ddd3e5}.honor button{margin-top:8px;font-size:.95rem}.honor-state{display:block;margin-top:7px;color:#debd8a;font-size:.8rem}
+.honor-progress{display:flex;align-items:center;gap:8px;margin:6px 0}.honor-progress progress{width:min(75%,160px);height:9px;accent-color:#d6a960}.honor-progress b{font-size:.74rem;white-space:nowrap;color:#f6dfa9}
+.rank-list p{display:grid;grid-template-columns:auto 1fr auto;align-items:start;margin:5px 0;padding:7px;gap:8px;border-bottom:1px solid #4f4d60}.rank-list p small{display:block}.rank-list p>b{font-size:.75rem;color:#e6c585;white-space:nowrap}.rank-list p>span:first-child{color:#deb984}
+.records{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:9px}.records>div{padding:9px;border-radius:6px;background:#11192b}.records p{margin:3px 0;color:#d4cbdd;font-size:.8rem}.records>div>strong{color:#f3d9ae}
+.result-honors>.eyebrow{margin-bottom:5px}.result-honors button{margin-top:8px;min-height:44px}
+.earned-titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:7px;margin:9px 0}.earned-titles>div{display:grid;justify-items:center;text-align:center;gap:5px;line-height:1.12;border:1px solid #aa8758;border-radius:8px;padding:10px;background:linear-gradient(145deg,#402c38,#172035)}.earned-titles>div>span{font-size:1.3rem;color:#ffdd91;text-shadow:0 0 10px #dfb75a70}.earned-titles>div>small{font-size:.75rem}
+.setup-grid{display:grid;gap:8px}.setup-choice{display:grid;gap:4px;font-size:.88rem;color:#f2d8ab}.setup-choice select{width:100%;min-height:44px;border:1px solid #a48357;border-radius:6px;padding:6px 8px;color:#fff4d8;background:#161c30}.setup-deck{background:#19243a;border:1px solid #756557;border-radius:6px;padding:8px}
+.arena.archives{background:#1f2337}.arena.archives .scene-light{background:radial-gradient(ellipse at 24% 72%,#fdc58a38,transparent 37%),radial-gradient(ellipse at 66% 56%,#70e1e552,transparent 45%)}
+@media(orientation:landscape){.arena.archives .scene-bg{background-position:center 58%}}
+@media(max-width:360px){.hero .menu-second.v13{grid-template-columns:repeat(3,minmax(0,1fr)) 44px}.hero .menu-second.v13 button{font-size:.85rem;padding-inline:2px}}

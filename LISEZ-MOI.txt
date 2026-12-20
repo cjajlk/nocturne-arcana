@@ -1,0 +1,44 @@
+NOCTURNE ARCANA • V1.0 • CJAJLK Games
+
+Jeu de cartes tactique en français, indépendant du Hub. Aucun compte.
+Le ZIP est autonome : toutes les illustrations et les sons sont inclus.
+
+JOUER
+• Sur PC, extrais le ZIP puis ouvre index.html dans Chrome ou Edge.
+• Sur Samsung, importe le ZIP comme nouveau projet dans Spck puis ouvre
+  l’aperçu d’index.html. Tu peux aussi jouer dans Chrome si le site est en ligne.
+• « Tutoriel guidé », au menu, te laisse essayer le Cycle lunaire sans
+  toucher à ta progression.
+
+COMBAT
+• Un appui sélectionne la carte ; un second appui sur la même l’annule.
+  Choisis une cible si nécessaire, puis confirme. Pour une carte sans cible,
+  utilise « Jouer », puis la confirmation. Aucune action sur un simple aperçu.
+• Appui prolongé (ou survol sur PC) : agrandir la carte et lire le coût, l’effet,
+  l’Éclat et l’amélioration. Balaye la fiche ou utilise ses flèches.
+  La main défile si tu as plus de cartes ; gardiens, ennemis et reliques
+  ont aussi leur fiche.
+• Les deux premières cartes posent le jeu. La troisième déclenche l’Éclat.
+  Dès la quatrième, jouer coûte aussi 1 PV. Fin du tour exécute les
+  intentions affichées ; le Bouclier absorbe les dégâts avant les PV.
+
+PROGRESSION
+• Deux aventures ramifiées de sept étapes, 30 cartes et trois gardiens.
+  Les gardiens choisissent un deck, pas un bonus de puissance permanent.
+• Après une victoire, réclame « Aube retrouvée » au Panthéon pour débloquer
+  la Sentinelle de Nacre, les Archives crépusculaires et Expert.
+  Les records de Normal et Expert sont distincts.
+• L’Atelier montre les cartes et leurs améliorations. Une spécialisation
+  remplace une carte de départ ; la forge d’une halte améliore une carte
+  uniquement pour l’expédition en cours.
+• « Code d’aventure » dans les options avancées est facultatif. Même code
+  et même configuration pour retrouver le même tirage.
+
+SAUVEGARDES
+• La progression reste dans ce navigateur et n’est pas synchronisée.
+  Pour passer de Spck ou d’un autre appareil au site : Options → Sauvegardes
+  → Exporter, puis Importer le JSON sur le site et confirmer.
+• La V1 lit les sauvegardes précédentes, sans import automatique ni transfert
+  vers le Hub. Une copie précédente reste disponible après une modification.
+• Options : musique, sons, effets réduits, animations rapides, chiffres de
+  dégâts et plein écran selon le navigateur.

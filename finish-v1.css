@@ -1,0 +1,198 @@
+/* V1 · Finition de la scène et du toucher. Styles uniquement, aucun nouvel asset. */
+.battle {
+ --stage-gold:#e5c181;
+ --stage-muted:#cfd5e8;
+ --stage-cold:#bfe7ff;
+ border-inline-color:#8a704947;
+}
+.battle .combat-hud {
+ background:linear-gradient(180deg,#1d2238 0,#12192d 63%,#0e1221 100%);
+ border-bottom-color:#b39461;
+ box-shadow:0 3px 12px #080c1875;
+}
+.battle .combat-hud .stat b { font-variant-numeric:tabular-nums; }
+.battle .lunar .moon.on {
+  box-shadow:inset 0 0 9px #edc9793e,0 1px 5px #0005;
+  border-color:#c19d62;
+}
+.battle .lunar .moon.on:nth-child(2) {
+  border-color:#afd8f0;
+  background:linear-gradient(155deg,#283852,#342d4d);
+  box-shadow:inset 0 0 11px #a0d4ff39;
+}
+.battle .lunar .moon.on:nth-child(2) :is(i,b) { color:#e4f6ff; }
+.battle .lunar .moon.on:last-child {
+  border-color:#e0a593;
+  box-shadow:inset 0 0 10px #d4846f43;
+}
+.battle .combat-cardzone {
+  background:linear-gradient(180deg,#20293e,#141a2e 28%,#0b111f);
+  border-top-color:#a48458;
+  box-shadow:0 -4px 14px #0006;
+}
+.battle .turnline span {
+  color:#fff1d2;
+  background:#080e1ad4;
+  border:1px solid #6f6a64a1;
+  box-shadow:0 2px 6px #0004;
+}
+.battle .intent {
+  border-color:#f0bb83;
+  color:#fff4db;
+  background:linear-gradient(156deg,#492821f6,#30192df4);
+}
+.battle .intent.other {
+  border-color:#aad3ec;
+  color:#eafaff;
+  background:linear-gradient(156deg,#273e5af7,#142341f4);
+}
+.battle .enemy.awakened .intent {
+  border-color:#dfafff;
+  background:linear-gradient(156deg,#583661f7,#2c1b42f4);
+}
+.arena .scene-light {
+  background:
+    radial-gradient(ellipse at 24% 76%,#fbc98955 1%,#de954735 20%,transparent 46%),
+    radial-gradient(ellipse at 68% 52%,#accbfc34 6%,#978eea29 25%,transparent 66%),
+    linear-gradient(180deg,#0b0c1a42,transparent 25%,transparent 67%,#0c10207c);
+}
+.arena.archives .scene-light {
+  background:
+    radial-gradient(ellipse at 51% 31%,#aacdfb58,transparent 55%),
+    radial-gradient(ellipse at 68% 68%,#64bccc34,transparent 43%),
+    linear-gradient(180deg,#0a14284f,transparent 40%,#09101a41);
+}
+.arena.is-moonlight .scene-light {
+  background:
+    radial-gradient(ellipse at 52% 27%,#bddbff63,#a08ff440 34%,transparent 65%),
+    radial-gradient(ellipse at 24% 74%,#afcee647,transparent 42%),
+    linear-gradient(180deg,#0b10294a,transparent 38%,#10142954);
+}
+.arena.is-decline .scene-light {
+  background:
+    radial-gradient(ellipse at 65% 58%,#ab6cbb40,transparent 59%),
+    radial-gradient(ellipse at 24% 74%,#bf92663d,transparent 42%),
+    linear-gradient(180deg,#26162d59,transparent 34%,#1410236b);
+}
+.arena.phase-change .scene-light {
+  background:radial-gradient(ellipse at 69% 58%,#ead3ff88,#aa6cf471 32%,transparent 64%),linear-gradient(180deg,#190f33a6,transparent 48%,#110f20a5);
+}
+.arena .scene-near {
+  background:
+    radial-gradient(ellipse at 1% 83%,#0b10239b,transparent 28%),
+    radial-gradient(ellipse at 99% 86%,#100e239b,transparent 30%),
+    linear-gradient(180deg,transparent 76%,#070b1a74);
+}
+.arena .actor::after,.arena .enemy::after {
+  /* Contact plus net que le halo du sprite ; aucun filtre animé. */
+  background:radial-gradient(ellipse,#050614cc,#070a184f 48%,transparent 71%);
+}
+.battle .actor-label {
+  background:linear-gradient(180deg,#1b2032,#0e1323);
+  border-color:#b6996e;
+  color:#fff1d9;
+}
+.battle .enemy .actor-label .bar>span { background:linear-gradient(90deg,#e0688c,#f394b3); }
+.battle .actor:focus-visible,.battle .enemy:focus-visible {
+ outline:2px solid #aaf0fb; outline-offset:-3px;
+}
+.battle .enemy.aim .actor-label { border-color:#a7e9ef; box-shadow:0 0 8px #afebff36; }
+.battle .enemy .intent>em { font-size:clamp(7.5px,2.1vw,10px); }
+.battle .aim-preview { font-variant-numeric:tabular-nums; }
+.battle .hand {
+ scroll-padding-inline:1px;
+}
+.battle .hand .card {
+ border-radius:7px;
+ -webkit-tap-highlight-color:#d8b57633;
+}
+.battle .hand .card-hd {
+ background:linear-gradient(149deg,#f9dfae,#d9bc86 65%,#ae8b53);
+}
+.battle .hand .veilleurs .card-hd {
+ background:linear-gradient(149deg,#e0f6f7,#acccd7 68%,#7b9dad);
+}
+.battle .hand .ombres .card-hd {
+ background:linear-gradient(149deg,#ebddf5,#c5adc7 67%,#a28aaa);
+}
+.battle .hand .card .card-ft { color:#fff3dd; border-top:1px solid #ddb47b40; }
+.battle .hand .card.fullmoon { box-shadow:0 0 8px #ffe4a584,inset 0 0 0 1px #e6bf78; }
+.battle .hand .card.selected { outline-offset:-2px; }
+.battle .hand .card.locked { opacity:.76; }
+.battle .hand .card:active:not(:disabled),.battle .battle-actions button:active:not(:disabled) {
+ box-shadow:inset 0 0 0 2px #f4d296a2;
+}
+.battle .battle-actions button,.battle .hud-button { min-height:44px; touch-action:manipulation; }
+.battle .battle-actions button:focus-visible { outline-offset:-2px; }
+.battle .battle-actions button span { font-variant-numeric:tabular-nums; }
+.battle .fx .fx-labeled { max-width:min(54vw,215px); white-space:normal; overflow-wrap:normal; text-align:center; }
+.ending.won { box-shadow:0 13px 35px #0a0b186e,inset 0 0 41px #efad4133; }
+.ending.lost { box-shadow:0 13px 35px #0a0b186e,inset 0 0 41px #9069df2c; }
+.ending.won .ending-mark { color:#fff0bf; }
+.ending.lost .ending-mark { color:#e7d4ff; }
+@media (orientation:landscape) and (max-height:520px) and (min-width:740px) {
+  .battle .combat-hud { gap:8px; padding-block:4px; }
+  .battle .combat-hud .stat { font-size:clamp(10px,1.65vw,12px); }
+  .battle .lunar .moon { font-size:10px; }
+  .battle .lunar .moon i { font-size:clamp(18px,2.8vw,22px); }
+  .battle .lunar .moon :is(b,small) { font-size:10px; }
+  .battle .combat-cardzone {
+    grid-template-columns:minmax(0,1fr) clamp(186px,26vw,245px);
+    align-items:center;
+    padding-inline:8px;
+  }
+  .battle .combat-choice { grid-column:1/-1; }
+  .battle .combat-cardzone>.hand {
+    grid-column:1;
+    grid-auto-columns:calc((100% - 24px)/5);
+    justify-content:start;
+    gap:6px;
+  }
+  .battle .hand .card { height:clamp(78px,21dvh,102px); }
+  .battle .hand .card-hd { min-height:23px; }
+  .battle .hand .card-name { font-size:clamp(9px,1.48vw,12px); }
+  .battle .hand .card-ft { font-size:clamp(9px,1.4vw,12px); }
+  .battle .combat-cardzone>.battle-actions {
+    grid-column:2;
+    width:100%;
+    margin:auto;
+    grid-template-columns:minmax(42px,.8fr) minmax(70px,1.2fr) minmax(48px,.9fr);
+    gap:3px;
+  }
+  .battle .battle-actions button {
+    min-height:44px;
+    min-width:0;
+    padding:3px 1px;
+    font-size:clamp(9px,1.38vw,12px);
+    white-space:normal;
+    line-height:1.04;
+  }
+  .battle .battle-actions .primary { font-size:clamp(12px,1.8vw,15px); }
+  .battle .arena.archives .scene-bg { background-position:center 58%; }
+  .battle .actors { inset-inline:12%; }
+}
+@media (pointer:coarse) {
+ .arena .scene-dust,.arena .scene-near { animation:none; }
+ .arena .scene-bg { animation:none; }
+ .battle .actor img,.battle .enemy img { filter:drop-shadow(0 3px 3px #0007); }
+ .battle .enemy.boss.awakened img { filter:drop-shadow(0 0 6px #c289fa94); }
+}
+.reduced .arena > :is(.scene-bg,.scene-light,.scene-near,.scene-fog,.scene-dust),
+.reduced .arena :is(.actor,.enemy) img,.reduced .ending :is(.ending-mark,.ending-title) { animation:none!important; }
+.reduced .fx .fx-labeled { animation-name:arcana-number-reduced!important; }
+@media (prefers-reduced-motion:reduce) {
+ .arena > :is(.scene-bg,.scene-light,.scene-near,.scene-fog,.scene-dust),
+ .arena :is(.actor,.enemy) img,.ending :is(.ending-mark,.ending-title) { animation:none!important; }
+ .battle .fx .fx-labeled { animation-name:arcana-number-reduced!important; }
+}
+.battle .hud-button[aria-label="Pause"] {
+ display:grid; place-items:center; font-size:0;
+}
+.battle .hud-button[aria-label="Pause"]::before {
+ content:''; width:12px; height:15px; border-inline:3px solid currentColor;
+}
+@media (max-width:360px) {
+ .battle .lunar .moon { min-width:0; padding-inline:1px; }
+ .battle .lunar .moon :is(b,small) { white-space:normal; text-wrap:balance; overflow-wrap:normal; }
+ .battle .lunar .moon small { font-size:8px; }
+}
